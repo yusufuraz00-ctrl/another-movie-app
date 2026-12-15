@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const api_key = "e8a9d5f82d78ca210c8076d648685c12";
+const api_key = "59c215ae74c6d03b7d9dff0485f16ffd";
 
 export default function useMovieDetails(id) {
   const [movie, setMovie] = useState({});
@@ -10,7 +10,7 @@ export default function useMovieDetails(id) {
       async function getMovieDetails() {
         setLoading(true);
         const res = await fetch(
-          `https://api.themoviedb.org/3/movie/${id}?api_key=${api_key}`
+          `https://api.themoviedb.org/3/movie/${id}?api_key=${api_key}`,
         );
         const data = await res.json();
         setMovie(data);
@@ -19,7 +19,7 @@ export default function useMovieDetails(id) {
 
       getMovieDetails();
     },
-    [id]
+    [id],
   );
   return { movie, loading };
 }

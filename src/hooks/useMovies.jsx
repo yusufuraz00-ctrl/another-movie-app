@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const api_key = "e8a9d5f82d78ca210c8076d648685c12";
+const api_key = "59c215ae74c6d03b7d9dff0485f16ffd";
 
 export default function useMovies(query) {
   const [movies, setMovies] = useState([]);
@@ -29,7 +29,7 @@ export default function useMovies(query) {
           setError("");
           const res = await fetch(
             `https://api.themoviedb.org/3/search/movie?api_key=${api_key}&query=${query}&page=${page}`,
-            { signal: signal }
+            { signal: signal },
           );
 
           if (!res.ok) {
@@ -66,7 +66,7 @@ export default function useMovies(query) {
         controller.abort();
       };
     },
-    [query, currentPage]
+    [query, currentPage],
   );
 
   return {
