@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const api_key = "59c215ae74c6d03b7d9dff0485f16ffd";
+const api_key = "";
 
 export default function useMovies(query) {
   const [movies, setMovies] = useState([]);
